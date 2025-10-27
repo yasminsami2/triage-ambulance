@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Triage — ترياج لخدمات سيارات الإسعاف المجهزة</title>
+
+  <!-- Google Fonts (عربي أنيق: Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Basic meta -->
+  <meta name="description" content="Triage — ترياج: خدمة سيارات إسعاف مجهزة، استجابة سريعة، تجهيز طبي كامل، دعم 24 ساعة.">
+
+  <style>
+    /* ========== Variables ========== */
+    :root{
+      --bg: #f7fbff;
+      --card: #ffffff;
+      --text: #0b2a3b;
+      --muted: #6b7c86;
+      --primary: #0b7ed9; /* طبي */
+      --accent: #0b9cd6;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 6px 24px rgba(11,46,59,0.08);
+      --radius: 14px;
+      --transition: 300ms cubic-bezier(.2,.9,.3,1);
+    }
+    [data-theme="dark"]{
+      --bg: #07121a;
+      --card: #0b1720;
+      --text: #e6f1f6;
+      --muted: #9fb3bf;
+      --primary: #38b6ff;
+      --accent: #0ea5d3;
+      --glass: rgba(10,18,24,0.5);
+      --shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    /* ========== Base ========== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), rgba(0,0,0,0.02));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+      transition:background var(--transition), color var(--transition);
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    /* ========== Container / Layout ========== */
+    .container{max-width:1100px;margin:0 auto;padding:28px;}
+    header{position:sticky; top:12px; z-index:60;}
+    .nav{
+      display:flex;gap:16px;align-items:center;justify-content:space-between;
+      background:transparent;padding:8px 12px;border-radius:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:60px;height:60px;border-radius:12px;flex:0 0 60px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid;place-items:center;color:#fff;font-weight:700;
+      box-shadow:var(--shadow);
+    }
+    .brand h1{margin:0;font-size:18px;line-height:1}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav .links{display:flex;gap:12px;align-items:center}
+    .nav a.btn{
+      padding:10px 14px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);
+      font-weight:600; font-size:14px;
+    }
+
+    /* Toggle */
+    .controls{display:flex;gap:8px;align-items:center}
+    .toggle{
+      width:46px;height:28px;border-radius:999px;background:var(--card);display:flex;align-items:center;padding:4px;
+      box-shadow:var(--shadow);cursor:pointer;
+    }
+    .toggle .knob{
+      width:20px;height:20px;border-radius:50%;background:var(--primary);transition:transform var(--transition);
+      transform: translateX(0);
+    }
+    [data-theme="dark"] .toggle .knob{ transform: translateX(18px); background:var(--accent) }
+
+    /* ========== Hero ========== */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:36px 0;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.3));
+      border-radius:18px;padding:28px;box-shadow:var(--shadow);backdrop-filter: blur(6px);
+    }
+    .hero h2{margin:0;font-size:34px}
+    .hero p.lead{color:var(--muted);margin-top:12px}
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn-primary{
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 20px rgba(11,46,59,0.12);
+    }
+    .btn-outline{
+      background:transparent;border:1px solid rgba(11,46,59,0.06);padding:12px 18px;border-radius:12px;font-weight:700;
+    }
+
+    /* Hero image card */
+    .vehicle-card{
+      background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;
+    }
+    .vehicle-card img{width:100%;height:230px;object-fit:cover;border-radius:12px}
+
+    /* ========== Sections ========== */
+    section{padding:36px 0}
+    .grid{display:grid;gap:18px}
+    .about{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);min-height:120px}
+    .feature h4{margin:0 0 8px 0}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:12px}
+
+    /* Contact */
+    .contact{
+      display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start;
+    }
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .input, textarea{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(11,46,59,0.06);font-family:inherit;margin-top:8px;
+      background:transparent;color:var(--text);
+    }
+    textarea{min-height:120px;resize:vertical}
+
+    .contact .actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .whatsapp{
+      display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:#25D366;color:#fff;font-weight:700
+    }
+    .email{
+      display:inline-flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid rgba(11,46,59,0.06);
+    }
+
+    /* Footer */
+    footer{padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* ========== Responsive ========== */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .vehicle-card img{height:200px}
+    }
+    @media (max-width:640px){
+      .features{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .logo{width:50px;height:50px}
+      .brand h1{font-size:16px}
+      .hero h2{font-size:26px}
+    }
+
+    /* ========== Scroll Reveal (hidden state) ========== */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms ease, transform 600ms ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* tiny active nav highlight */
+    .links a{padding:8px 10px;border-radius:8px}
+    .links a.active{background:linear-gradient(90deg,var(--primary),var(--accent));color:#fff}
+
+  </style>
+</head>
+<body>
+
+  <!-- ========= Configuration: عدّلي هنا بالبيانات الحقيقية ======== -->
+  <script>
+    // ضع رقم واتساب بصيغة دولية (مثال: 201234567890)
+    const CONTACT_WHATSAPP_NUMBER = "201234567890";
+    const CONTACT_EMAIL = "contact@triage.example.com";
+    // اسم الشركة للعرض
+    const BRAND_NAME = "Triage — ترياج";
+  </script>
+
+  <header class="container" id="top">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">T</div>
+        <div>
+          <h1 id="brandTitle">Triage</h1>
+          <p>خدمات سيارات الإسعاف المجهزة • دعم 24/7</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <nav class="links" aria-label="روابط">
+          <a href="#top">الرئيسية</a>
+          <a href="#about">من نحن</a>
+          <a href="#features">المميزات</a>
+          <a href="#gallery">المعرض</a>
+          <a href="#contact">تواصل</a>
+        </nav>
+
+        <div style="width:10px"></div>
+
+        <div class="toggle" id="themeToggle" title="تغيير الوضع">
+          <div class="knob"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-card reveal">
+        <h2>خدمة إسعاف مجهزة بسرعة استجابة عالية</h2>
+        <p class="lead">Triage توفر سيارات إسعاف مجهزة بأحدث الأجهزة الطبية، طاقم طبي مدرّب، واستجابة 24 ساعة طوال الأسبوع.</p>
+
+        <ul style="margin:16px 0 0 0; padding:0; list-style:none;">
+          <li>• استجابة داخل المدينة خلال دقائق.</li>
+          <li>• تجهيزات تنفسية، إنعاش، ونقل آمن.</li>
+          <li>• تعاون مع مستشفيات وشبكات طبية.</li>
+        </ul>
+
+        <div class="actions">
+          <a class="btn-primary" id="bookNowBtn">احجز الآن</a>
+          <a class="btn-outline" href="#contact">تواصل معنا</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          هاتف/واتساب: <strong id="waDisplay">+201234567890</strong> — إيميل: <span id="emailDisplay">contact@triage.example.com</span>
+        </div>
+      </div>
+
+      <aside class="vehicle-card reveal">
+        <!-- Placeholder logo image — استبدليه بصورة عربيتك -->
+        <img src="https://images.unsplash.com/photo-1581579185519-8d1fc0ef8a01?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a6a3e1a9a8d6b3c940bdf5edebc9988" alt="Ambulance">
+        <h3 style="margin:0">أسطول مجهز ومستعد</h3>
+        <p style="color:var(--muted);margin:6px 0 0 0;font-size:13px">عربات إسعاف حديثة مع أدوات طبية متكاملة وطاقم مدرّب.</p>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <a class="whatsapp" id="heroWhatsApp"><span>📲</span> واتساب</a>
+          <a class="email" id="heroEmail"><span>✉️</span> إرسال إيميل</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="reveal">
+      <div class="about">
+        <div>
+          <h3>من نحن</h3>
+          <p style="color:var(--muted);">Triage شركة متخصصة في نقل الحالات الطارئة والغير طارئة بسيارات إسعاف مجهزة بأعلى معايير السلامة والرعاية. نعمل على تقديم استجابة سريعة، تجهيز طبي متكامل، ونقل آمن بالتعاون مع المستشفيات المحلية.</p>
+          <p style="margin-top:14px">رؤيتنا: توفير خدمة نقل طبي موثوقة وسريعة تبني ثقة المجتمع بالمساعدات الطارئة.</p>
+        </div>
+
+        <div class="card">
+          <h4>خدمة 24/7</h4>
+          <p style="color:var(--muted);margin-top:8px">فريقنا متاح على مدار الساعة لتلقي البلاغات والتنسيق مع الفرق الطبية.</p>
+
+          <ul style="margin-top:12px">
+            <li>• غرف تحكم واستقبال بلاغات.</li>
+            <li>• تحديث حالة المريض أثناء النقل.</li>
+            <li>• تجهيز سحب سريع للفرق الميدانية.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="reveal">
+      <h3>مميزاتنا</h3>
+      <div class="features" style="margin-top:12px">
+        <div class="feature">
+          <h4>استجابة سريعة</h4>
+          <p style="color:var(--muted)">شبكة استجابة مُوزعة لتقليل زمن الوصول إلى أقل ما يمكن داخل المدينة.</p>
+        </div>
+        <div class="feature">
+          <h4>تجهيز طبي كامل</h4>
+          <p style="color:var(--muted)">أجهزة تنفس صناعي، أجهزة إنعاش، أدوات إسعاف أولي، وأكسجين محمول.</p>
+        </div>
+        <div class="feature">
+          <h4>طاقم مؤهل</h4>
+          <p style="color:var(--muted)">فرق طبية مدرّبة على الإسعافات الأولية ونقل الحالات الحرجة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section id="gallery" class="reveal">
+      <h3>معرض العربيات</h3>
+      <div class="gallery" style="margin-top:12px">
+        <!-- استبدلي الصور بروابط الصور الحقيقية لديك -->
+        <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b2b8b5f6b4f6f6b7d9f2a9c0e03b8a1" alt="Ambulance 1" class="reveal">
+        <img src="https://images.unsplash.com/photo-1582719478186-82e8a3f6f9b2?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=9c6f2b9a1a3f4d6b7c8d9e0f1a2b3c4d" alt="Ambulance 2" class="reveal">
+        <img src="https://images.unsplash.com/photo-1546487634-1a3c5f4fd4a6?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=2d1c3b5a7a9b2c6f8e0d4a9b3c1e5f6a" alt="Ambulance 3" class="reveal">
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="reveal">
+      <h3>تواصل معنا</h3>
+      <div class="contact" style="margin-top:12px">
+        <div class="card">
+          <form id="contactForm">
+            <label>الاسم</label>
+            <input class="input" name="name" required placeholder="اسم المرسل"/>
+            <label style="margin-top:8px">الهاتف</label>
+            <input class="input" name="phone" required placeholder="رقم الهاتف"/>
+            <label style="margin-top:8px">الرسالة</label>
+            <textarea name="message" placeholder="اكتب تفاصيل الحالة أو الطلب..." required></textarea>
+
+            <div class="actions">
+              <button type="submit" class="btn-primary">أرسل عبر الإيميل</button>
+              <a id="quickWhatsApp" class="whatsapp">📲 أرسل رسالة واتساب</a>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4>طرق التواصل</h4>
+          <p style="color:var(--muted)">للطوارئ أو للحجز السريع استخدم الواتساب أو الاتصال المباشر.</p>
+
+          <div style="margin-top:12px">
+            <div style="margin-bottom:8px"><strong>واتساب:</strong> <span id="waText">+201234567890</span></div>
+            <div><strong>إيميل:</strong> <a id="emailText" href="mailto:contact@triage.example.com">contact@triage.example.com</a></div>
+          </div>
+
+          <div style="margin-top:18px">
+            <h5>موقعنا</h5>
+            <p style="color:var(--muted)">سنضيف خريطة للموقع لاحقًا — حالياً يمكن التواصل للترتيب الفوري.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <span id="brandFoot">Triage</span> — جميع الحقوق محفوظة</div>
+        <div style="color:var(--muted)">خدمة سيارات إسعاف مجهزة • متاحة 24 ساعة</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* ========== Initialize display values from config ========== */
+    document.getElementById('waDisplay').textContent = '+' + (typeof CONTACT_WHATSAPP_NUMBER!=='undefined' ? CONTACT_WHATSAPP_NUMBER : '201234567890');
+    document.getElementById('emailDisplay').textContent = (typeof CONTACT_EMAIL!=='undefined' ? CONTACT_EMAIL : 'contact@triage.example.com');
+    document.getElementById('waText').textContent = document.getElementById('waDisplay').textContent;
+    document.getElementById('emailText').textContent = document.getElementById('emailDisplay').textContent;
+    document.getElementById('brandTitle').textContent = typeof BRAND_NAME!=='undefined' ? BRAND_NAME : 'Triage';
+    document.getElementById('brandFoot').textContent = typeof BRAND_NAME!=='undefined' ? BRAND_NAME.split('—')[0].trim() : 'Triage';
+
+    // Hero quick buttons
+    const heroWhatsApp = document.getElementById('heroWhatsApp');
+    const heroEmail = document.getElementById('heroEmail');
+    const phoneForLink = (typeof CONTACT_WHATSAPP_NUMBER!=='undefined' ? CONTACT_WHATSAPP_NUMBER : '201234567890');
+    const emailForLink = (typeof CONTACT_EMAIL!=='undefined' ? CONTACT_EMAIL : 'contact@triage.example.com');
+
+    function openWhatsAppWithText(text){
+      const base = "https://wa.me/" + phoneForLink;
+      const url = base + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank");
+    }
+    heroWhatsApp.addEventListener('click', ()=> openWhatsAppWithText("مرحباً، أود الاستفسار عن خدمة اسعاف فورية."));
+    heroEmail.addEventListener('click', ()=> window.location.href = "mailto:" + emailForLink + "?subject=" + encodeURIComponent("استفسار عن خدمة Triage"));
+
+    /* ========== Theme toggle (Light by default) ========== */
+    const themeToggle = document.getElementById('themeToggle');
+    // prefer saved or system?
+    const savedTheme = localStorage.getItem('triage_theme');
+    if(savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    else document.documentElement.removeAttribute('data-theme'); // default light
+
+    themeToggle.addEventListener('click', ()=>{
+      const cur = document.documentElement.getAttribute('data-theme');
+      const next = cur === 'dark' ? null : 'dark';
+      if(next) document.documentElement.setAttribute('data-theme', next);
+      else document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('triage_theme', next ? 'dark' : 'light');
+    });
+
+    /* ========== Smooth scroll + active link ========== */
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const href = a.getAttribute('href');
+        const target = document.querySelector(href);
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    const sections = Array.from(document.querySelectorAll('main section, footer, header'));
+    const links = Array.from(document.querySelectorAll('nav a'));
+
+    function onScrollActive(){
+      const top = window.scrollY + 120;
+      let currentIndex = 0;
+      for(let i=0;i<sections.length;i++){
+        const s = sections[i];
+        if(s.offsetTop <= top) currentIndex = i;
+      }
+      // find corresponding link by href matching id
+      links.forEach(l=>l.classList.remove('active'));
+      const sec = sections[currentIndex];
+      if(sec && sec.id){
+        const link = links.find(x=> x.getAttribute('href') === '#'+sec.id);
+        if(link) link.classList.add('active');
+      }
+    }
+    window.addEventListener('scroll', onScrollActive);
+    onScrollActive();
+
+    /* ========== Contact form: open mailto with content (no backend) ========== */
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = new FormData(contactForm);
+      const name = form.get('name') || '';
+      const phone = form.get('phone') || '';
+      const message = form.get('message') || '';
+      const subject = "طلب/استفسار - Triage";
+      const body = `الاسم: ${name}%0Aالهاتف: ${phone}%0A%0Aالرسالة:%0A${message}`;
+      window.location.href = `mailto:${emailForLink}?subject=${encodeURIComponent(subject)}&body=${body}`;
+    });
+
+    // Quick WhatsApp button in form
+    const quickWhatsApp = document.getElementById('quickWhatsApp');
+    quickWhatsApp.addEventListener('click', ()=>{
+      openWhatsAppWithText("مرحباً، أود الحجز/الاستفسار عن خدمة إسعاف. (من فضلك اذكر التفاصيل)");
+    });
+
+    // Book Now button: scroll to contact
+    document.getElementById('bookNowBtn').addEventListener('click', ()=>{
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+      // small pulse
+      const el = document.querySelector('#contact .card');
+      el.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:400});
+    });
+
+    /* ========== Scroll reveal (IntersectionObserver) ========== */
+    const reveals = document.querySelectorAll('.reveal, .gallery img, .feature, .vehicle-card, .hero-card, .card');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(r=> io.observe(r));
+
+    /* ========== Make links with phone/email clickable from top displays ========== */
+    document.getElementById('heroWhatsApp').href = "https://wa.me/" + phoneForLink;
+    document.getElementById('heroEmail').href = "mailto:" + emailForLink;
+    document.getElementById('quickWhatsApp').href = "https://wa.me/" + phoneForLink;
+    document.getElementById('contactForm').addEventListener('input', ()=>{}); // placeholder if want validation later
+
+  </script>
+</body>
+</html>
